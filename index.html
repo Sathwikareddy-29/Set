@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set vs List Time Complexity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Set vs List Membership Check</h1>
+
+<form method="POST">
+
+<label>Enter Numbers (space separated):</label><br>
+<input type="text" name="numbers" placeholder="1 2 3 4 5" required><br><br>
+
+<label>Enter Number to Search:</label><br>
+<input type="number" name="target" required><br><br>
+
+<button type="submit">Compare Time</button>
+
+</form>
+
+{% if list_time is not none %}
+<div class="result">
+<h2>Results</h2>
+
+<p><b>List Membership Time:</b> {{ list_time }} seconds</p>
+<p><b>Set Membership Time:</b> {{ set_time }} seconds</p>
+
+<p>
+List → O(n) time complexity<br>
+Set → O(1) average time complexity
+</p>
+
+</div>
+{% endif %}
+
+</body>
+</html>
